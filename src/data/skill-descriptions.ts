@@ -85,4 +85,52 @@ export const skillDescriptions: Record<string, string> = {
     "Ability to move away from opinion-based decisions by empirically validating the design by applying techniques throughout the design life cycle to evaluate a product, service or system by testing and observing users as they attempt to complete tasks to meet its intended purpose.",
   "visual-interface-design":
     "Ability to use fundamental principles of visual design to design aesthetically pleasing user interfaces that are aligned to the brand, while maximizing usability.",
+  "user-needs-research":
+    "Ability to plan, analyze and synthesize quantitative and qualitative research and present it in ways that can be used to drive design, business objectives and technology decisions.",
+  "user-empathy":
+    "Ability to guide or suggest ways a solution should behave, from the user's perspective. Advocating for a user's best interests and intent, as opposed to the solution-designer or a business/corporate's perspectives.",
+  "wireframing":
+    "Ability to lay out content and functionality on a page which takes into account user needs and user journeys.",
+  "emerging-interactions":
+    "Ability to design emerging experiences that haven’t yet become commonly adopted by mainstream consumers",
+  "visual-communications":
+    "Ability to design graphic communications through the use of typography, iconography, data visualization, photography, and illustration, working with a range of media to communicate with intended audiences.",
+  "typography":
+    "Ability to assess and select the most appropriate typeface to adhere to a brand style and optimize readability, accessibility, usability and overall graphic balance.",
+  "iconography":
+    "Ability to design a graphic symbol that acts as a visual metaphorical shorthand or an anchor which helps a user to navigate through an interface.",
+  "data-visualization":
+    "Ability to comprehend data and strategically communicate data insights and actionable knowledge utilizing data binding visualizations, storyboards, or slides to effectively express a compelling and influential narrative, further connecting and engaging with a variety of audience personas.",
+  "qualitative-research":
+    "Ability to run exploratory research to provides insights into the problem or to develop ideas or hypotheses for potential quantitative research.",
+  "quantitative-research":
+    "Ability to conduct research that focuses on quantifying behaviors and other variables - and to generalize the results from a larger sample population.",
+  "design-systems":
+    "Ability to put together a set of standards for design and UI code, that creates a scalable system that can be understood by digital design and delivery teams.",
+  "web-user-interface-development":
+    "Ability to design, create and evolve user-facing applications to be scalable, maintainable, secure, aesthetic, and usable within the constraints imposed by the browser using a combination of languages, design skills, and client-side scripts and frameworks.",
+  "web-test-automation":
+    "Ability to implement effective test automation for web applications that deliver fast feedback and high confidence.",
+  "web-path-to-production":
+    "Ability to assess, recommend, plan and implement the path to production for a web app. Including build and packaging, testing, and deployment to production.",
+  "web-application-development":
+    "Ability to design, write and maintain web application codebase. Understanding of architecture principles like separation of concerns. Keeping UI presentation logic separate from application business logic, and back-end services integration code.",
+  "change-management":
+    "Ability to implement strategies for effecting change, controlling change and helping people to adapt to change",
+  "negotiation":
+    "Ability to conduct a dialogue between two or more people or parties intended to reach a beneficial outcome over one or more issues where a conflict exists with respect to at least one of these issues.",
+  "influencing-and-persuading":
+    "Able to ethically use various influencing techniques and strategies in order to persuade people to do what is collaboratively understood as the best alternative.",
+  "workforce-planning":
+    "Ability to do analysis, design and implementation of staffing models and maximizing utilization of talent.",
+  "organizational-assessment-analysis":
+    "Ability to apply organizational change techniques to establish a baseline model for further analysis. To provide recommendations and discuss the future organizational model, to structure and run the diagnostic as well as provide clarity on the impact of organizational structure.",
+  "stakeholder-management":
+    "Ability to identify, analyze, plan and implement actions that engage and build relationships as well as sustain them long term through effective expectation management, so as to enable each party to reach their goals.",
+  "product-validation":
+    "Ability to test value propositions with customers/buyers in the market and demonstrate sales/adoption traction.",
+  "relationship-building":
+    "Ability to identify and initiate authentic relationships and develop and maintain them to achieve shared results.",
+  "front-end-web-development":
+    "Ability to design, create and evolve user-facing applications to be scalable, maintainable, secure, aesthetic and usable within the constraints imposed by the browser using a combination of languages, design skills, and client-side scripts and frameworks",
 }

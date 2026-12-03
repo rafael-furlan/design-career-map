@@ -41,7 +41,6 @@ export const skills: Skill[] = [
   { id: "modeling-total-cost-of-ownership", name: "Modeling total cost of ownership", category: { default: "core", mine: "strategy" }, level: 1, favorite: false },
   { id: "systems-thinking", name: "Systems thinking", category: { default: "core", mine: "strategy" }, level: 3, favorite: true },
   { id: "storytelling", name: "Storytelling", category: { default: "core", mine: "leadership" }, level: 3, favorite: false },
-  { id: "requirements-analysis-and-articulation", name: "Requirements analysis and articulation", category: { default: "core", mine: "strategy" }, level: 0, favorite: false },
   { id: "program-design", name: "Program Design", category: { default: "core", mine: "strategy" }, level: 1, favorite: false },
 
   // Craft
@@ -72,20 +71,10 @@ export const skills: Skill[] = [
   { id: "context-engineering", name: "Context Engineering", category: { default: "technical", mine: "craft" }, level: 2, favorite: false },
   { id: "ai-acumen", name: "AI Acumen", category: { default: "technical", mine: "strategy" }, level: 2, favorite: false },
   { id: "ai-experimentation", name: "AI Experimentation", category: { default: "technical", mine: "strategy" }, level: 4, favorite: true },
-  { id: "emergent-design", name: "Emergent design", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
-  { id: "getting-code-into-production", name: "Getting code into production", category: { default: "technical", mine: "craft" }, level: 2, favorite: false },
-  { id: "clean-code", name: "Clean code", category: { default: "technical", mine: "craft" }, level: 1, favorite: false },
   { id: "front-end-web-development", name: "Front end web development", category: { default: "technical", mine: "craft" }, level: 2, favorite: false },
-  { id: "backend-development", name: "Backend development", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
-  { id: "test-driven-development", name: "Test driven development", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
-  { id: "securing-applications", name: "Securing applications", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
-  { id: "pipeline-design-and-automation", name: "Pipeline design and automation", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
-  { id: "performance-and-scalability-engineering", name: "Performance and scalability engineering", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
   { id: "continuous-integration", name: "Continuous integration", category: { default: "technical", mine: "craft" }, level: 1, favorite: false },
   { id: "web-path-to-production", name: "Web path to production", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
   { id: "web-application-development", name: "Web application development", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
-  { id: "web-architecture", name: "Web architecture", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
   { id: "web-user-interface-development", name: "Web user interface development", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
-  { id: "browser-platform", name: "Browser platform", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
   { id: "web-test-automation", name: "Web test automation", category: { default: "technical", mine: "craft" }, level: 0, favorite: false },
 ]

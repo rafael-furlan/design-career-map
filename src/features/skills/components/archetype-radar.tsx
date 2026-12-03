@@ -31,7 +31,7 @@ type ArchetypeRadarProps = {
 }
 
 export function ArchetypeRadar({ skills, active, scheme }: ArchetypeRadarProps) {
-  const [showSuggested, setShowSuggested] = useState(false)
+  const [showSuggested, setShowSuggested] = useState(true)
   const byCategory = active !== "all"
   const data = byCategory ? categoryAverages(skills, active, scheme) : archetypeAverages(skills)
   const description = byCategory
@@ -80,7 +80,7 @@ export function ArchetypeRadar({ skills, active, scheme }: ArchetypeRadarProps) 
                 fill="var(--color-suggested)"
                 fillOpacity={0.15}
                 stroke="var(--color-suggested)"
-                strokeWidth={2}
+                strokeWidth={1}
                 isAnimationActive={false}
                 dot={{ r: 3, fillOpacity: 1 }}
               />

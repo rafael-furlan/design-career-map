@@ -30,7 +30,7 @@ export const archetypes: Archetype[] = [
   {
     id: "design-strategist",
     label: "Design Strategist",
-    shortLabel: "Strategy",
+    shortLabel: "Strategist",
     requirements: [
       { skill: "technology-trend-analysis", target: 4 },
       { skill: "change-management", target: 2 },
@@ -127,10 +127,8 @@ export const archetypes: Archetype[] = [
     requirements: [
       { skill: "web-path-to-production", target: 3 },
       { skill: "web-application-development", target: 4 },
-      { skill: "web-architecture", target: 4 },
       { skill: "accessibility", target: 3 },
       { skill: "web-user-interface-development", target: 3 },
-      { skill: "browser-platform", target: 4 },
       { skill: "web-test-automation", target: 3 },
       { skill: "prompt-engineering", target: 2 },
       { skill: "estimation", target: 3 },

@@ -4,12 +4,9 @@ import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { practiceLevels } from "@/data/practice-levels"
-import { skillLevelDescriptions } from "@/data/skill-level-descriptions"
-import { cn } from "@/lib/utils"
-import { MAX_SKILL_LEVEL, type Skill, type SkillLevel } from "@/types/skill"
+import type { Skill, SkillLevel } from "@/types/skill"
 
+import { LevelOptions } from "./level-options"
 import { SkillLevelMeter } from "./skill-level-meter"
 
 type LevelEditDialogProps = {
@@ -19,8 +16,6 @@ type LevelEditDialogProps = {
   onOpenChange: (open: boolean) => void
   onSave: (level: SkillLevel) => void
 }
-
-const levels = Array.from({ length: MAX_SKILL_LEVEL }, (_, i) => (i + 1) as SkillLevel)
 
 /**
  * Figma "Dialog": 600px wide, 16px padding. The bar has a fixed width; each level row keeps a
@@ -47,7 +42,6 @@ function LevelEditForm({
   onSave,
 }: Omit<LevelEditDialogProps, "open" | "onOpenChange"> & { onCancel: () => void }) {
   const [draft, setDraft] = useState<SkillLevel>(skill.level)
-  const ownLevels = skillLevelDescriptions[skill.id]
 
   return (
     <>
@@ -58,31 +52,7 @@ function LevelEditForm({
         <SkillLevelMeter level={draft} target={target} size="full" animated className="w-[368px]" />
       </div>
 
-      <RadioGroup
-        value={String(draft)}
-        onValueChange={(value) => setDraft(Number(value) as SkillLevel)}
-        aria-label="Level"
-        className="mt-2 gap-0 divide-y rounded-md border"
-      >
-        {levels.map((level) => {
-          const id = `level-${skill.id}-${level}`
-          const selected = level === draft
-          return (
-            <label key={level} htmlFor={id} className="flex cursor-pointer items-start gap-2 px-3 py-2.5">
-              <RadioGroupItem id={id} value={String(level)} className="mt-0.5" />
-              <span className="w-[136px] shrink-0 text-sm font-medium">{practiceLevels[level].name}</span>
-              <span
-                className={cn(
-                  "ml-1 min-w-0 flex-1 text-xs leading-normal whitespace-pre-line",
-                  selected ? "text-foreground" : "text-muted-foreground"
-                )}
-              >
-                {ownLevels?.[level] ?? practiceLevels[level].description}
-              </span>
-            </label>
-          )
-        })}
-      </RadioGroup>
+      <LevelOptions skillId={skill.id} value={draft} onChange={setDraft} className="mt-2" />
 
       <div className="mt-4 flex justify-end gap-2">
         <Button variant="outline" onClick={onCancel}>

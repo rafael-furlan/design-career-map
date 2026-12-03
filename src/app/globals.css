@@ -67,7 +67,7 @@
   --input: oklch(0.922 0 0);
   --ring: #2563eb;
   --chart-1: oklch(0.87 0 0);
-  --suggested: oklch(0.556 0 0);
+  --suggested: oklch(0.708 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
@@ -102,7 +102,7 @@
   --input: oklch(1 0 0 / 15%);
   --ring: #2563eb;
   --chart-1: oklch(0.87 0 0);
-  --suggested: oklch(0.708 0 0);
+  --suggested: oklch(0.8 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);

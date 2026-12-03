@@ -17,16 +17,18 @@ import {
   skillEntries,
   type ArchetypeFilterValue,
 } from "@/features/skills"
-import { loadSkills, saveSkills } from "@/features/skills/lib/storage"
+import { loadSkills, pullRemote, pushRemote, saveSkills } from "@/features/skills/lib/storage"
 import type { CategorySchemeId, SectionId, SkillLevel } from "@/types/skill"
 
 export function SkillMapPage() {
   const [section, setSection] = useState<SectionId>("skills")
   const [archetype, setArchetype] = useState<ArchetypeFilterValue>("all")
   const [scheme, setScheme] = useState<CategorySchemeId>("mine")
-  // Saved in this browser only; swap for an API once a backend exists.
+  // Saved in this browser right away and mirrored to Supabase.
   const [skills, setSkills] = useState(initialSkills)
   const [loaded, setLoaded] = useState(false)
+  // True once Supabase has been read, so we never push over data we could not see.
+  const [remoteReady, setRemoteReady] = useState(false)
   // Skill open in the right-hand panel, and the visible order its arrows step through.
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [order, setOrder] = useState<string[]>([])
@@ -35,11 +37,23 @@ export function SkillMapPage() {
   useEffect(() => {
     setSkills(loadSkills(initialSkills))
     setLoaded(true)
+    // Supabase wins when it has data; if it is empty, the push below uploads what this browser has.
+    pullRemote(initialSkills).then((remote) => {
+      if (!remote) return
+      if (remote.hasRows) setSkills(remote.skills)
+      setRemoteReady(true)
+    })
   }, [])
 
   useEffect(() => {
     if (loaded) saveSkills(skills, initialSkills)
   }, [skills, loaded])
+
+  useEffect(() => {
+    if (!remoteReady) return
+    const timer = setTimeout(() => void pushRemote(skills, initialSkills), 400)
+    return () => clearTimeout(timer)
+  }, [skills, remoteReady])
 
   const toggleFavorite = (id: string) =>
     setSkills((prev) => prev.map((s) => (s.id === id ? { ...s, favorite: !s.favorite } : s)))

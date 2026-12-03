@@ -5,7 +5,7 @@ import { useEffect, useState } from "react"
 import { archetypes } from "@/data/archetypes"
 import { skills as initialSkills } from "@/data/skills"
 import { skillEntries, type SkillEntry } from "@/features/skills/lib/selectors"
-import { loadSkills } from "@/features/skills/lib/storage"
+import { loadSkills, pullRemote } from "@/features/skills/lib/storage"
 import { cn } from "@/lib/utils"
 import { MAX_SKILL_LEVEL, type ArchetypeId } from "@/types/skill"
 
@@ -38,7 +38,12 @@ export function TShapeView() {
   const [skills, setSkills] = useState(initialSkills)
 
   // Same saved levels as the Skills Map; read after mount to keep hydration stable.
-  useEffect(() => setSkills(loadSkills(initialSkills)), [])
+  useEffect(() => {
+    setSkills(loadSkills(initialSkills))
+    pullRemote(initialSkills).then((remote) => {
+      if (remote?.hasRows) setSkills(remote.skills)
+    })
+  }, [])
 
   const columns = columnOrder.map((id) => ({
     archetype: archetypes.find((a) => a.id === id)!,

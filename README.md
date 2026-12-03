@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Skill Map
 
-## Getting Started
+Página única para acompanhar skills por **archetype** e **category**.
 
-First, run the development server:
+Stack: Next.js 15 (App Router) · Tailwind v4 · shadcn/ui · Recharts (radar).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estrutura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/                      # rotas: / (Home), /skills-map, /t-shape
+  components/
+    ui/                     # componentes shadcn (gerados pelo CLI)
+    layout/section-nav.tsx  # Skills / Domains / Language
+    skill-map-page.tsx      # estado da página: seção, filtro, favoritos
+  data/                     # dados estáticos — trocar por API depois
+    archetypes.ts           # archetypes + skills de cada um, em ordem, com nível-alvo
+    skills.ts               # catálogo: nível atual, categoria, favorito
+    categories.ts, sections.ts
+  features/
+    skills/                 # radar, filtro em pills, lista por categoria, medidor
+      lib/selectors.ts      # lógica pura: entries por archetype, agrupamento, média por archetype
+    domains/, language/     # placeholders
+  types/skill.ts            # modelo de dados
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Modelo
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `Skill.level` — nível atual (0–5), igual em todos os archetypes.
+- `Archetype.requirements[]` — skills do archetype **na ordem de exibição**, cada uma com `target` (o anel no medidor).
+- Radar = média do nível atual das skills de cada archetype (0–5).
+- Em "All", a skill aparece uma vez (ordem de primeira aparição) com o maior target.

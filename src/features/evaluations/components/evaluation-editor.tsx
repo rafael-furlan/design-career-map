@@ -21,7 +21,9 @@ import {
   applyLevelsToCurrent,
   latestFinal,
   loadEvaluations,
+  pushEvaluations,
   saveEvaluations,
+  syncEvaluations,
 } from "../lib/storage"
 
 const categories = categorySchemes.mine.categories
@@ -43,12 +45,18 @@ export function EvaluationEditor({ id }: { id: string }) {
 
   // Read storage after mount so the server render and first client render match.
   useEffect(() => {
-    const all = loadEvaluations()
-    const draft = id === "new" ? undefined : all.find((e) => e.id === id && e.status === "draft")
-    if (id !== "new" && !draft) return setState("missing")
-    // A new evaluation starts from the previous one; the very first starts with every skill as Novice.
-    const baseline = latestFinal(all)?.levels ?? Object.fromEntries(seed.map((s) => [s.id, 1 as SkillLevel]))
-    setState({ draft, baseline, levels: { ...baseline, ...draft?.levels } })
+    let cancelled = false
+    syncEvaluations().then((all) => {
+      if (cancelled) return
+      const draft = id === "new" ? undefined : all.find((e) => e.id === id && e.status === "draft")
+      if (id !== "new" && !draft) return setState("missing")
+      // A new evaluation starts from the previous one; the very first starts with every skill as Novice.
+      const baseline = latestFinal(all)?.levels ?? Object.fromEntries(seed.map((s) => [s.id, 1 as SkillLevel]))
+      setState({ draft, baseline, levels: { ...baseline, ...draft?.levels } })
+    })
+    return () => {
+      cancelled = true
+    }
   }, [id])
 
   const inCategory = useMemo(() => seed.filter((s) => s.category.mine === category), [category])
@@ -88,6 +96,7 @@ export function EvaluationEditor({ id }: { id: string }) {
       levels,
     }
     saveEvaluations([evaluation, ...loadEvaluations().filter((e) => e.id !== evaluation.id)])
+    await pushEvaluations([evaluation])
     if (status === "final") await applyLevelsToCurrent(levels, seed)
     toast.success(status === "final" ? "Evaluation saved" : "Draft saved")
     router.push("/evaluations")
@@ -136,7 +145,7 @@ export function EvaluationEditor({ id }: { id: string }) {
                     className={cn(
                       "bg-card flex w-full cursor-pointer items-center gap-4 rounded-lg border px-4 py-3 text-left transition-colors outline-none",
                       "hover:border-foreground/20 focus-visible:ring-ring/50 focus-visible:ring-2",
-                      skill.id === selected.id && "border-primary ring-primary ring-1 hover:border-primary"
+                      skill.id === selected.id && "border-primary ring-primary ring-1 hover:border-primary",
                     )}
                   >
                     <span className="min-w-0 flex-1 truncate text-sm font-medium">{skill.name}</span>
@@ -150,7 +159,11 @@ export function EvaluationEditor({ id }: { id: string }) {
             })}
           </ul>
           <div className="flex justify-between pt-2">
-            <Button variant="outline" disabled={categoryIndex === 0} onClick={() => changeCategory(categories[categoryIndex - 1].id)}>
+            <Button
+              variant="outline"
+              disabled={categoryIndex === 0}
+              onClick={() => changeCategory(categories[categoryIndex - 1].id)}
+            >
               Back
             </Button>
             <Button

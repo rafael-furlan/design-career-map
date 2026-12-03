@@ -7,7 +7,7 @@ import { Pencil, Plus } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { skills } from "@/data/skills"
-import { loadEvaluations, monthYear } from "../lib/storage"
+import { loadEvaluations, monthYear, syncEvaluations } from "../lib/storage"
 import type { Evaluation } from "@/types/evaluation"
 
 const average = (levels: Evaluation["levels"]) => {
@@ -32,7 +32,15 @@ function changesSince(levels: Evaluation["levels"], previous?: Evaluation["level
 export function EvaluationsList() {
   const [evaluations, setEvaluations] = useState<Evaluation[] | null>(null)
 
-  useEffect(() => setEvaluations(loadEvaluations()), [])
+  // Show what this browser has right away, then replace it with the merged list from Supabase.
+  useEffect(() => {
+    setEvaluations(loadEvaluations())
+    let cancelled = false
+    syncEvaluations().then((all) => !cancelled && setEvaluations(all))
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -71,7 +79,10 @@ export function EvaluationsList() {
               </div>
               {evaluation.status === "draft" && (
                 <Button variant="outline" size="icon" asChild>
-                  <Link href={`/evaluations/${evaluation.id}`} aria-label={`Edit draft from ${monthYear(evaluation.createdAt)}`}>
+                  <Link
+                    href={`/evaluations/${evaluation.id}`}
+                    aria-label={`Edit draft from ${monthYear(evaluation.createdAt)}`}
+                  >
                     <Pencil />
                   </Link>
                 </Button>

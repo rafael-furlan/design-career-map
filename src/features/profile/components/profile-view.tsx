@@ -51,10 +51,10 @@ function CategoryCard({ category, text }: { category: CategorySummary; text: str
           <div className="space-y-3">
             <h3 className="text-sm font-medium">Top skills</h3>
             <ul className="space-y-3">
-              {top.map(({ skill, target }) => (
+              {top.map(({ skill }) => (
                 <li key={skill.id} className="space-y-1.5 text-sm">
                   <span>{skill.name}</span>
-                  <SkillLevelMeter level={skill.level} target={target} size="full" className="mb-3 h-2" />
+                  <SkillLevelMeter level={skill.level} size="full" className="h-2" />
                 </li>
               ))}
             </ul>
